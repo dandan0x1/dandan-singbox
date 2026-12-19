@@ -1,8 +1,43 @@
-# dandan Sing-box 管理
+# dandan Surfing / Sing-box 开源合集
 
-Android root 环境下的 sing-box 管理工具，包含管理 APK 的完整源码、本地 WebView 面板、底层启停脚本、开机入口和脱敏配置模板。
+本仓库同时提供 **Surfing v7.10.0 模块的 Shell 源码与脱敏配置**，以及 **独立 sing-box 管理 APK 的完整源码和部署脚本**。
 
 界面标识：**dandan社区版本1.0**。APK 版本：**1.0.1**。包名：`io.local.singboxmanager`。
+
+## 先选择你要使用的方案
+
+| 方案 | 源码入口 | 核心与使用方式 |
+| --- | --- | --- |
+| 原 Surfing 模块 | [surfing/](surfing/README.md) | 使用 Clash / mihomo；保留原安装、开机服务、网络与路由控制源码，按该目录说明补齐运行依赖 |
+| 独立 Sing-box 管理 | [manager-apk/](manager-apk/README.md) + [device-setup/](device-setup/README.md) | 使用官方 sing-box 1.14.10；按本文后面的九步流程部署 |
+
+**两套方案分别使用，不要同时启用。** 新管理 APK 控制的是 `/data/adb/singbox-root/` 下的独立 sing-box，不会控制 `/data/adb/box_bll/` 下的 Surfing / mihomo。此次补齐源码没有把原 Surfing 改造成 sing-box 模块，也没有改动手机当前服务。
+
+Surfing 上游：**https://github.com/GitMetaio/Surfing**。本次来源固定为 [v7.10.0 对应提交 a0ee0a9](https://github.com/GitMetaio/Surfing/tree/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c)，保留 GitMetaio 作者、GPLv3 许可、版本信息与原始构建 / CI 参考文件。
+
+`surfing/` 是模块源码快照，未附 mihomo、BusyBox、curl 的二进制、SurfingTile APK、Zashboard 构建资源或规则数据库，不能直接把整个本仓库压缩后刷入。它们各自的开发源码也不能由本地发行成品还原；依赖来源、补齐方法、安装步骤及权限见 [Surfing 使用说明](surfing/README.md)。
+
+## Surfing：连接手机，一键安装
+
+电脑安装 **Python 3.9+** 与 [Android Platform Tools / ADB](https://developer.android.com/tools/releases/platform-tools)，把 ADB 加入 PATH。手机需已 root、已安装 Magisk / KernelSU / APatch，且为 Android 10+ arm64 主用户空间。打开 USB 调试、连接数据线，允许电脑调试，并在 root 管理器里允许 Shell / ADB 的超级用户权限。
+
+按 [Surfing 配置要求](surfing/README.md#第-2-步准备自己的-mihomo-配置) 准备自己的 **mihomo YAML**，放在仓库之外。保留模板的 TPROXY / DNS 监听端口与关闭 TUN 的设置；脚本会检查这些约束。示例节点无法上网，sing-box JSON 也不能用于 Surfing。
+
+| 电脑系统 | 启动入口 |
+| --- | --- |
+| Windows | 双击 [install-surfing.bat](install-surfing.bat) |
+| macOS | 双击 [install-surfing.command](install-surfing.command)；若 ZIP 解压后无执行权限，改用下方终端命令 |
+| Linux / macOS 终端 | 在仓库根目录运行 `bash install-surfing.sh` |
+
+```bash
+bash install-surfing.sh
+```
+
+按提示输入自己的配置文件路径并确认安装。脚本会取得官方 v7.10.0 运行依赖、覆盖本仓库模块源码、检查手机/root/冲突、用手机上的 mihomo 校验配置，然后调用模块管理器安装并核对文件。自动安装默认中文、不挂载 hosts，不需要按音量键。完成后按提示重启手机，给 **SurfingTile** 单独授予 root，再打开面板测试自己的节点。
+
+**当前自动安装只支持首次安装。** 检测到已有 Surfing / SurfingTile、`box_bll`、独立 sing-box 数据目录或其他代理模块时会停止，包含已禁用但尚未卸载的残留；不会自动删除旧配置或关闭正在使用的代理。未完成 USB / root 授权、未准备有效节点、尚未重启时，不能仅靠连接数据线就获得可用代理。
+
+下载失败、离线依赖、自定义 ADB 路径、多设备、只组装不安装及卸载回退，见 [完整 Surfing 安装教程](surfing/README.md)。以下章节是另一套独立 sing-box 方案，安装 Surfing 无需继续执行。
 
 ## 原项目与本项目的关系
 
@@ -10,7 +45,7 @@ Android root 环境下的 sing-box 管理工具，包含管理 APK 的完整源�
 
 感谢 SagerNet 与 sing-box 的维护者及贡献者。本项目使用官方 sing-box 作为代理核心；核心的网络协议、路由和 DNS 能力来自上游。
 
-本仓库提供 Android 管理界面与配套 root 部署脚本，**不包含 sing-box 核心二进制或完整核心源码，也不提供节点或订阅**。运行时需要自行下载官方核心并填写自己的节点。它是独立管理项目，不是整个 Surfing 模块的再发行。
+独立 sing-box 部分提供 Android 管理界面与配套 root 部署脚本，**不包含 sing-box 核心二进制或完整核心源码，也不提供节点或订阅**。运行时需要自行下载官方核心并填写自己的节点。以下运行环境、权限及九步流程针对该独立方案；Surfing 模块请使用上方单独的说明。
 
 ## 运行前需要准备什么
 
@@ -238,6 +273,7 @@ TUN 排除 UID 0，因此其他 root 进程也不经过 TUN。服务没有核心
 
 | 路径 | 内容 |
 | --- | --- |
+| [surfing/](surfing/README.md) | 原 Surfing 模块 Shell 源码、脱敏 YAML、来源清单、构建与 CI 参考 |
 | [manager-apk/](manager-apk/README.md) | 管理 APK 源码、资源和构建说明 |
 | [device-setup/](device-setup/README.md) | 完整首次部署命令、控制脚本、开机脚本与配置适配器 |
 | [config.example.json](device-setup/config.example.json) | 公开配置模板，仅包含占位节点与公开规则集地址 |
