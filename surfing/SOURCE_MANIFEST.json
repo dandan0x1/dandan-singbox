@@ -1,0 +1,200 @@
+{
+  "upstream": "https://github.com/GitMetaio/Surfing",
+  "commit": "a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c",
+  "local_release": "v7.10.0 (release-a0ee0a9), versionCode 1656",
+  "scope": "Module shell sources, sanitized config, original documentation and build/CI references; third-party compiled dependencies excluded.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "source": "local-release/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "modification": "none"
+    },
+    {
+      "path": "module.prop",
+      "source": "local-release/module.prop",
+      "sha256": "cf0006c5de04fbf94dd5aad8c5cc08afdb47686313b698ad917de33c64b0b3c9",
+      "modification": "none"
+    },
+    {
+      "path": "customize.sh",
+      "source": "local-release/customize.sh",
+      "sha256": "0c0b8f31bcd39c826b94c4d3fc60b93f5b56dad419763fc16033e0881e40efdd",
+      "modification": "none"
+    },
+    {
+      "path": "Surfing_service.sh",
+      "source": "local-release/Surfing_service.sh",
+      "sha256": "b645cc0cbaeede80660dfe701ba758e0a935fc066b972d4c7155f3730138e945",
+      "modification": "none"
+    },
+    {
+      "path": "uninstall.sh",
+      "source": "local-release/uninstall.sh",
+      "sha256": "069af20e7abdd2330692b1869d5480e472be9ec5adc0406c909e2f2423e836ee",
+      "modification": "none"
+    },
+    {
+      "path": "changelog.md",
+      "source": "local-release/changelog.md",
+      "sha256": "8f3f9d9e519f0cfccc1e10a586d43146d64475c7675ba39e3d7f78b88ceb0984",
+      "modification": "none"
+    },
+    {
+      "path": "META-INF/com/google/android/update-binary",
+      "source": "local-release/META-INF/com/google/android/update-binary",
+      "sha256": "bcf4b1d9913f3af17755569c853e0b5a75b8005f6a18eb3f86dadcc0e968c29d",
+      "modification": "none"
+    },
+    {
+      "path": "META-INF/com/google/android/updater-script",
+      "source": "local-release/META-INF/com/google/android/updater-script",
+      "sha256": "d2b8203193a083e43ad076fde01b9c7821e0aa521e1f8077b8628fb1cdb70c60",
+      "modification": "none"
+    },
+    {
+      "path": "docs/control-commands.md",
+      "source": "local-release/docs/control-commands.md",
+      "sha256": "088d0552eefe9181d2b2b8bf11d185bdc943a1bd1491a8b792ad9083225498c3",
+      "modification": "none"
+    },
+    {
+      "path": "webroot/index.html",
+      "source": "local-release/webroot/index.html",
+      "sha256": "5bdb9886d89978db21bc0dde0431da39883be959069da822d0140ac2eac2b4cf",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/block.list",
+      "source": "local-release/box_bll/block.list",
+      "sha256": "7ac110f96c9a1bb0422a8cc250ce23b4ba5d5c77826c239209614e0e5387fc1b",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/clash/etc/hosts",
+      "source": "local-release/box_bll/clash/etc/hosts",
+      "sha256": "d3785979f8e778936069aa28b27e4ccf5b57c4173923078a2b451a905995b539",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/clash/etc/自定义规则.list",
+      "source": "local-release/box_bll/clash/etc/自定义规则.list",
+      "sha256": "36059c489d97a0ee2977ea8df9fddb0f53a9109a2e1548873c19c4d2acae89ce",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/box.block",
+      "source": "local-release/box_bll/scripts/box.block",
+      "sha256": "440a0854294fce1df8573df859433c08f5e424961e33c39a21555ca7473be82e",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/box.config",
+      "source": "local-release/box_bll/scripts/box.config",
+      "sha256": "a03718b26ee8d2f77ec8f8dc9ea1ad1d9007d9dbbad17f10392fd5fff43eee4e",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/box.inotify",
+      "source": "local-release/box_bll/scripts/box.inotify",
+      "sha256": "dfde1bda384c416a7ec203ae826a2a72accecc7123ab3df58bba0a2f1d3ee3da",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/box.iptables",
+      "source": "local-release/box_bll/scripts/box.iptables",
+      "sha256": "0cf7b0ea73c04c9769e54e48cbd6c8f7c7690c68ccafcdd4b075ce89cd434479",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/box.service",
+      "source": "local-release/box_bll/scripts/box.service",
+      "sha256": "ad0ea339d138964d4235ef96cc2e623f27bbb6448eb2743bafbf86dcf2ed55b1",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/ctr.inotify",
+      "source": "local-release/box_bll/scripts/ctr.inotify",
+      "sha256": "c18b5fa8a15bb7d25423fd5e84a2eb3e1d5942639effc96960ea9cbffbaa30f9",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/net.inotify",
+      "source": "local-release/box_bll/scripts/net.inotify",
+      "sha256": "8dd84ba1786ef3a6cad81a60a17655105efa6261b85a6791edffeac1a4e1e705",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/service.lock",
+      "source": "local-release/box_bll/scripts/service.lock",
+      "sha256": "fbaef250ccee52d67653ed4bda6d83275284a22cfa7c8426158faa0a1e1e0d65",
+      "modification": "none"
+    },
+    {
+      "path": "box_bll/scripts/start",
+      "source": "local-release/box_bll/scripts/start",
+      "sha256": "783d653ad1f813cae3fed56c47699766f3301229fc9ea61db0c5a66d106995da",
+      "modification": "none"
+    },
+    {
+      "path": "upstream-reference/build.sh",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/build.sh",
+      "sha256": "2300b79d4bd33f9e9c0ab221911560cbdb96e68c20c3cb38cdd216d8a59c4169",
+      "modification": "none"
+    },
+    {
+      "path": "Surfing.json",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/Surfing.json",
+      "sha256": "5eb80e48e62dfc6e554db15d1de796a1d181f1e2e93c4e070d0fe903140218d6",
+      "modification": "none"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/.github/workflows/release.yml",
+      "sha256": "c70f4219b4888b56544d4ec75b2146dda30fcd46c6e3f9585e8c0260c58c6e22",
+      "modification": "none"
+    },
+    {
+      "path": ".github/workflows/prerelease.yml",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/.github/workflows/prerelease.yml",
+      "sha256": "152ab9dd11af5921b273dedaefed92d711083dc34029cc65b3bd662ed73c0da1",
+      "modification": "none"
+    },
+    {
+      "path": ".github/workflows/cleanup.yml",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/.github/workflows/cleanup.yml",
+      "sha256": "1d60c238cffacda249f1ec78cccd831d24545ddf7da16fe805bb9f58e96680c9",
+      "modification": "none"
+    },
+    {
+      "path": "app/version/com.github.surfing/release.json",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/app/version/com.github.surfing/release.json",
+      "sha256": "d20ff01866a6fd3457f69bc9dae59459af3c96398d3c820a0bab1dcb3b694416",
+      "modification": "none"
+    },
+    {
+      "path": "app/version/com.surfing.tile/release.json",
+      "source": "https://github.com/GitMetaio/Surfing/blob/a0ee0a93641ddb9ad629ee891d9e695ad5e7a93c/app/version/com.surfing.tile/release.json",
+      "sha256": "a4e648a7452445f0aa3bb86878fe1fb99e60b63af1b82373910962688513d7a2",
+      "modification": "none"
+    },
+    {
+      "path": "upstream-reference/README.md",
+      "source": "local-release/README.md",
+      "sha256": "b5fec1b6e9d2be39767d79e796f07e5b800adfa40d42029d4cd41c3e9cb0052d",
+      "modification": "relative documentation links point to pinned upstream"
+    },
+    {
+      "path": "upstream-reference/README_CN.md",
+      "source": "local-release/README_CN.md",
+      "sha256": "a055905d2b037c7f235c86e1755718424bfaab08531cafd4fa513c669591bd12",
+      "modification": "relative documentation links point to pinned upstream"
+    },
+    {
+      "path": "box_bll/clash/config.yaml",
+      "source": "local-release/box_bll/clash/config.yaml",
+      "sha256": "914be4b929cdd238494a18d289376b95031713c118053693ce786f7dda05e59f",
+      "modification": "subscriptions anonymized; builtin direct/reject/dns preserved; example proxy; loopback API with placeholder secret; disable UI auto-download"
+    }
+  ]
+}

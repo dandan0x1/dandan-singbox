@@ -1,0 +1,138 @@
+[
+    {
+        "versionName": "v7.3.0",
+        "versionCode": 26120701,
+        "changelog": [
+            "Build Date: 2026-12-07 23:34:07",
+            "",
+            "【新增】",
+            "支持 配置覆写自定义配置按项开放快捷覆写，字段缺失或结构不兼容时仅置灰",
+            "新增 订阅管理页保存按钮与未保存改动提示，订阅列表可直接保存",
+            "新增 配置编辑页 More 菜单「配置文档」入口，打开配置文档",
+            "新增 关于页版权信息与「开源许可 / 用户协议」入口",
+            "",
+            "【优化】",
+            "优化 配置覆写与订阅保存改用 APP 快照，减少 su 调用并缩短保存等待",
+            "优化 配置编辑保存时同步 allow-lan 到 box.config 的 enable_ap_proxy",
+            "优化 配置、订阅与网络过滤写入前自动备份 config / box，降低异常中断影响",
+            "优化 订阅保存以 APP 快照为准，结构异常统一使用轻提示而非阻塞弹窗",
+            "优化 应用过滤保存流程，配置预取与 DNS 模式联动仅在写盘成功后生效",
+            "优化 网络过滤保存流程，写入前备份并在后台刷新规则，兼容 MAC / SSID 特殊字符",
+            "优化 直连 IPv6 状态持久化，服务启停或重启后自动重置",
+            "优化 节点延迟测速的 IPv4 / IPv6 地址分类与历史数据隔离",
+            "",
+            "【修复】",
+            "修复 自定义 DPI 下手动深色主题部分界面变白、状态栏图标错误及切页白闪",
+            "修复 网络过滤获取当前 WiFi BSSID 失败",
+            "修复 网络过滤保存后规则未及时刷新",
+            "修复 应用过滤搜索状态下刷新列表闪出全部应用，搜索范围外的勾选状态丢失",
+            "修复 应用过滤保存失败时 DNS 模式状态可能提前变更",
+            "修复 直连 IPv6 探测地址不可用，改用中科大镜像"
+        ],
+        "fileSize": 14493490,
+        "sha256": "d55ae1aa29cd8cc86154b8de69fc65e1ec6cccccc9e131802b3c5b315822756b",
+        "downloadUrl": "https://raw.githubusercontent.com/GitMetaio/Surfing/main/app/version/com.github.surfing/SurfingTile_{VER}_release.apk"
+    },
+    {
+        "versionName": "v7.2.2",
+        "versionCode": 26112501,
+        "changelog": [
+            "Build Date: 2026-11-25 07:08:47",
+            "",
+            "优化 配置导入改为按扩展名与编码校验，大小上限 2 MiB",
+            "",
+            "修复 配置导入时 YAML 文件在文件选择器中被置灰无法选中",
+            "修复 应用过滤退出页面时偶发空指针崩溃"
+        ],
+        "fileSize": 14063508,
+        "sha256": "64b60aee27ea1f8d1938a79890b49d64940fd7c1d3414fac4a34794e7d16bc58",
+        "downloadUrl": "https://raw.githubusercontent.com/GitMetaio/Surfing/main/app/version/com.github.surfing/SurfingTile_{VER}_release.apk"
+    },
+    {
+        "versionName": "v7.2.1",
+        "versionCode": 26111501,
+        "changelog": [
+            "Build Date: 2026-11-15 06:11:24",
+            "",
+            "支持 应用过滤新增「UID 应用断网」（需模块 v7.9.0 及以上）",
+            "",
+            "优化 全局连续曲率圆角",
+            "优化 应用过滤菜单项行为交互",
+            "优化 断网名单保存后立即生效，无需重启模块",
+            "",
+            "修复 连接粉碎动画在硬件位图下崩溃",
+            "修复 概览延迟测速在 DNS 被拒绝时崩溃",
+            "修复 重名节点导致代理页列表崩溃",
+            "修复 部分设备可能导致磁贴服务绑定失败",
+            "修复 配置编辑大文本草稿触发 TransactionTooLarge",
+            "修复 应用过滤在名单文件缺失时误报读取失败",
+            "修复 节点卡片胶囊颜色设置不生效"
+        ],
+        "fileSize": 14024842,
+        "sha256": "0dd0eb86df018d9c446e8804022126cb29c2496dd4b55330cb179f4b505ceb30",
+        "downloadUrl": "https://raw.githubusercontent.com/GitMetaio/Surfing/main/app/version/com.github.surfing/SurfingTile_{VER}_release.apk"
+    },
+    {
+        "versionName": "v7.1.0",
+        "versionCode": 26110501,
+        "changelog": [
+            "Build Date: 2026-11-05 06:27:00",
+            "",
+            "支持 网络活动页按关键字过滤连接",
+            "支持 代理页分组快速选择，标签边缘渐隐",
+            "支持 配置覆写 TUN 堆栈选择 MIPS",
+            "",
+            "修复 控制面板部分设备顶部重复留白",
+            "修复 网络活动页已关闭状态误判",
+            "修复 背景视频抢占音频焦点",
+            "",
+            "移除 模块更新时多余的配置恢复广播"
+        ],
+        "fileSize": 13968375,
+        "sha256": "d1b5bd7502639175e0fd7743dce0602be552f8e6dd0594d1969e9b54413842b1",
+        "downloadUrl": "https://raw.githubusercontent.com/GitMetaio/Surfing/main/app/version/com.github.surfing/SurfingTile_{VER}_release.apk"
+    },
+    {
+        "versionName": "v7.0.0",
+        "versionCode": 26101301,
+        "changelog": [
+            "Build Date: 2026-10-13 21:31:27",
+            "",
+            "支持 自定义配置编辑",
+            "支持 连接数可视化面板查看",
+            "",
+            "移除 Xposed 注入功能",
+            "",
+            "修复已知问题，提升稳定性",
+            "",
+            "生活好累... 日志懒得写了"
+        ],
+        "fileSize": 13980506,
+        "sha256": "721546b0222c3d60b898fa7a951d6c789250dcb2c04d41273fb62b0b9b06d064",
+        "downloadUrl": "https://raw.githubusercontent.com/GitMetaio/Surfing/main/app/version/com.github.surfing/SurfingTile_{VER}_release.apk"
+    },
+    {
+        "versionName": "v6.0.0",
+        "versionCode": 26090701,
+        "changelog": [
+            "Build Date: 2026-09-07 06:37:15",
+            "",
+            "代理页支持 iOS 液态玻璃风格的主题",
+            "代理页、关于页 均支持，及各种动态媒体",
+            "",
+            "全新的软件包名、App 无需挂载固化子模块",
+            "",
+            "控制面板高度适配 Zephyruso/zashboard",
+            "",
+            "网络过滤支持 SSID/MAC 模式匹配",
+            "",
+            "Shell 更高效的调用",
+            "",
+            "该版本需要搭配模块 v7.8.4以上",
+            "不知不觉 Surfing 已经满3周年啦！"
+        ],
+        "fileSize": 10673892,
+        "sha256": "0a42f3ff1565b9e7ab8942b89babb848ab91a9200134e02bf4481de7e76f0b84",
+        "downloadUrl": "https://raw.githubusercontent.com/GitMetaio/Surfing/main/app/version/com.github.surfing/SurfingTile_{VER}_release.apk"
+    }
+]

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>sing-box 管理</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--card:#141c29;--line:#263246;--text:#edf2fc;--muted:#97a6bd;--accent:#8ae2cb;--warn:#ffbe84;--bad:#ff9b9b;font:14px/1.5 system-ui,-apple-system,"Noto Sans SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#1b2739;color:var(--text);padding:9px 14px;cursor:pointer}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:active:not(:disabled){background:#2a3c50}main{max-width:760px;margin:auto;padding:22px 18px 28px}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}h1{font-size:25px;letter-spacing:-.7px;margin:3px 0}h2{font-size:16px;margin:0}p{margin:7px 0}.muted,.subtitle{color:var(--muted);font-size:12px}.status{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;color:var(--muted);padding:7px 11px;border:1px solid var(--line);border-radius:30px}.dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}.status[data-state=connected]{color:var(--accent)}.status[data-state=connected] .dot{background:var(--accent);box-shadow:0 0 10px #8ae2cb55}.status[data-state=busy]{color:var(--warn)}.status[data-state=busy] .dot{background:var(--warn)}.notice{border:1px solid var(--line);background:#182133;border-radius:14px;padding:13px 15px;margin:0 0 16px;color:#c2d0e7;overflow-wrap:anywhere}.notice.error{border-color:#744447;background:#2c1d27;color:var(--bad)}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;margin-bottom:15px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:19px 12px}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.5px;margin-top:5px;overflow-wrap:anywhere}.metric-value.small{font-size:19px}.metric-arrow{color:var(--accent);font-size:13px;margin-right:4px}.segmented{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:4px;border:1px solid var(--line);border-radius:14px;background:#0e1622}.segmented button{border:0;background:transparent;color:var(--muted);padding:9px 4px}.segmented button[aria-pressed=true]{background:#29413f;color:#b0f4e0;box-shadow:inset 0 0 0 1px #42605a}.mode-hint{margin:10px 2px 0;min-height:18px}.empty{color:var(--muted);text-align:center;padding:22px 8px;line-height:1.8}.group{border-top:1px solid var(--line);padding:13px 0 0;margin-top:12px}.group:first-child{border-top:0;padding-top:0;margin-top:0}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px}summary::-webkit-details-marker{display:none}.chevron{color:var(--muted);transition:transform .15s}details[open] .chevron{transform:rotate(90deg)}.group-main{min-width:0;flex:1}.name{font-weight:600;overflow-wrap:anywhere}.current{font-size:12px;color:var(--accent);margin-top:3px;overflow-wrap:anywhere}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 6px;flex-shrink:0}.members{display:grid;gap:7px;margin-top:10px}.node{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#101824}.node.selected{border-color:#476c64;background:#182c2d}.node-label{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.node button{font-size:12px;padding:5px 9px;min-height:38px;border-radius:9px}.node .pick[aria-pressed=true]{color:var(--accent);background:#253d39}.latency{font-size:11px;color:var(--muted);white-space:nowrap}.latency.good{color:var(--accent)}.latency.bad{color:var(--bad)}.toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.toggle{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;min-height:44px}.toggle input{accent-color:var(--accent);width:17px;height:17px}.refresh{font-size:12px;min-height:40px}.connection{padding:13px 0;border-top:1px solid var(--line)}.connection-title{font-size:13px;font-weight:600;overflow-wrap:anywhere}.connection-meta{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:5px}.connection-traffic{display:flex;gap:14px;margin-top:7px;font-size:11px;color:#bdcbe0}.footnote{text-align:center;font-size:11px;color:var(--muted);margin-top:21px}#lastUpdated{font-variant-numeric:tabular-nums} [hidden]{display:none!important}@media(max-width:360px){main{padding-left:12px;padding-right:12px}.card{padding:14px}.node{flex-wrap:wrap}.node-label{flex-basis:55%}.status{padding:6px 8px}}
+</style>
+</head>
+<body>
+<main>
+<header class="header"><div><div class="eyebrow">NETWORK CONTROL</div><h1>sing-box</h1><div class="subtitle">设备网络 · 一目了然</div></div><div id="status" class="status" data-state="disconnected"><span class="dot"></span><span id="statusLabel">未连接</span></div></header>
+<div id="notice" class="notice" role="status" aria-live="polite">先在 Magisk「超级用户」允许本应用，再点顶部「连接」</div>
+<section class="card" aria-labelledby="overviewTitle"><div class="section-head"><h2 id="overviewTitle">运行概况</h2><span id="lastUpdated" class="muted">等待连接</span></div><div class="metrics"><div><div class="metric-label">核心版本</div><div id="version" class="metric-value small">—</div></div><div><div class="metric-label">活跃连接</div><div id="connectionCount" class="metric-value">—</div></div><div><div class="metric-label"><span class="metric-arrow">↑</span>累计上传</div><div id="upload" class="metric-value small">—</div></div><div><div class="metric-label"><span class="metric-arrow">↓</span>累计下载</div><div id="download" class="metric-value small">—</div></div></div></section>
+<section class="card" aria-labelledby="modeTitle"><div class="section-head"><h2 id="modeTitle">代理模式</h2><span class="muted">流量路由</span></div><div id="modes" class="segmented" role="group" aria-label="选择代理模式"><button type="button" data-mode="rule" aria-pressed="false" disabled>规则</button><button type="button" data-mode="global" aria-pressed="false" disabled>全局</button><button type="button" data-mode="direct" aria-pressed="false" disabled>直连</button></div><p id="modeHint" class="muted mode-hint">连接后读取当前模式</p></section>
+<section class="card" aria-labelledby="groupsTitle"><div class="section-head"><h2 id="groupsTitle">代理组</h2><span id="groupCount" class="muted">—</span></div><div id="groups"><div class="empty">连接后载入代理组与节点</div></div></section>
+<section class="card" aria-labelledby="connectionsTitle"><div class="section-head"><h2 id="connectionsTitle">实时连接</h2><span id="connectionSummary" class="muted">最多展示 100 项</span></div><div class="toolbar"><label class="toggle"><input id="autoRefresh" type="checkbox" checked>每 5 秒自动刷新</label><button id="refresh" class="refresh" type="button" disabled>刷新面板</button></div><div id="connections"><div class="empty">连接后载入活跃连接</div></div></section>
+<p class="footnote">通过设备原生桥管理 · 切到后台时暂停刷新</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const pending = new Map();
+  const openGroups = new Set();
+  const delays = new Map();
+  const testing = new Set();
+  let sequence = 0;
+  let state = 'disconnected';
+  let epoch = 0;
+  let timer = null;
+  let snapshotBusy = false;
+  let refreshQueued = false;
+  let changing = false;
+  let loaded = false;
+  let lastData = null;
+  let requestQueue = Promise.resolve();
+  const modeText = {rule:'按规则分流，自动匹配出站',global:'全部流量使用全局代理',direct:'全部流量直接连接'};
+  const modes = Array.from(document.querySelectorAll('[data-mode]'));
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = String(text);
+    return node;
+  }
+  function record(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
+  function notice(message, error) {
+    $('notice').textContent = message;
+    $('notice').classList.toggle('error', !!error);
+    $('notice').hidden = !message;
+  }
+  function bytes(value) {
+    let n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return '—';
+    const units = ['B','KB','MB','GB','TB','PB'];
+    let unit = 0;
+    while (n >= 1024 && unit < units.length - 1) { n /= 1024; unit++; }
+    return (unit === 0 ? Math.round(n) : n.toFixed(n >= 100 ? 0 : 1)) + ' ' + units[unit];
+  }
+  function errorText(error) { return error instanceof Error ? error.message : String(error || '未知错误'); }
+  function request(action, arg) {
+    const generation = epoch;
+    const result = requestQueue.then(() => {
+      if (state !== 'connected' || generation !== epoch) throw new Error('服务状态已改变');
+      if (!window.Manager || typeof window.Manager.request !== 'function') throw new Error('原生桥不可用，请在管理应用内打开');
+      if (action === 'snapshot' && document.hidden) throw new Error('页面已进入后台');
+      return new Promise((resolve, reject) => {
+        const id = 'web-' + (++sequence);
+        const timeout = setTimeout(() => { pending.delete(id); reject(new Error('请求超时，请稍后重试')); }, action === 'delay' ? 20000 : 15000);
+        pending.set(id, {resolve, reject, timeout});
+        try { window.Manager.request(id, action, arg === undefined ? '' : arg); }
+        catch (error) { clearTimeout(timeout); pending.delete(id); reject(error); }
+      });
+    });
+    requestQueue = result.catch(() => {});
+    return result;
+  }
+  window.onNativeResult = function (id, payload) {
+    const task = pending.get(String(id));
+    if (!task) return;
+    pending.delete(String(id));
+    clearTimeout(task.timeout);
+    if (!payload || typeof payload !== 'object' || typeof payload.ok !== 'boolean') { task.reject(new Error('原生返回格式无效')); return; }
+    if (payload.ok) task.resolve(payload.data);
+    else task.reject(new Error(typeof payload.error === 'string' ? payload.error : '原生操作失败'));
+  };
+  function controls() {
+    const available = state === 'connected' && loaded;
+    modes.forEach(button => { button.disabled = !available || changing; });
+    $('refresh').disabled = state !== 'connected' || snapshotBusy || changing;
+    $('refresh').textContent = snapshotBusy ? '正在刷新…' : '刷新面板';
+    document.querySelectorAll('.pick').forEach(button => { button.disabled = !available || changing; });
+    document.querySelectorAll('.test').forEach(button => { button.disabled = !available || testing.has(button.dataset.node); });
+  }
+  function schedule() {
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+    if (state === 'connected' && !document.hidden && $('autoRefresh').checked) timer = setInterval(() => { refresh(); }, 5000);
+  }
+  function empty(id, text) { $(id).replaceChildren(el('div', 'empty', text)); }
+  function clearPanel() {
+    loaded = false;
+    lastData = null;
+    ['version','connectionCount','upload','download','groupCount'].forEach(id => { $(id).textContent = '—'; });
+    modes.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    $('modeHint').textContent = '连接后读取当前模式';
+    $('lastUpdated').textContent = '等待连接';
+    $('connectionSummary').textContent = '最多展示 100 项';
+    empty('groups', '连接后载入代理组与节点');
+    empty('connections', '连接后载入活跃连接');
+    delays.clear();
+  }
+  window.onServiceState = function (next, message) {
+    if (!['connected','disconnected','busy'].includes(next)) return;
+    const previous = state;
+    state = next;
+    if (next !== previous) {
+      epoch++;
+      refreshQueued = false;
+      pending.forEach(task => { clearTimeout(task.timeout); task.reject(new Error('服务状态已改变')); });
+      pending.clear();
+    }
+    $('status').dataset.state = state;
+    $('statusLabel').textContent = {connected:'已连接',disconnected:'未连接',busy:'处理中'}[state];
+    if (state === 'disconnected') {
+      clearPanel();
+      notice(message ? String(message) + ' · 先在 Magisk「超级用户」允许本应用，再点顶部「连接」' : '先在 Magisk「超级用户」允许本应用，再点顶部「连接」');
+    } else if (state === 'busy') {
+      notice(message || '原生服务正在处理，请稍候…');
+      $('lastUpdated').textContent = loaded ? '数据已暂停更新' : '等待服务就绪';
+    } else if (previous !== 'connected') {
+      notice('已连接，正在读取运行状态…');
+      if (!document.hidden) refresh();
+    }
+    controls();
+    schedule();
+  };
+  function renderGroups(raw) {
+    const proxies = record(record(raw).proxies);
+    const groups = Object.entries(proxies).filter(entry => Array.isArray(record(entry[1]).all));
+    $('groupCount').textContent = groups.length + ' 个组';
+    const fragment = document.createDocumentFragment();
+    groups.forEach(([name, rawGroup]) => {
+      const group = record(rawGroup);
+      const selectable = group.type === 'Selector';
+      const details = el('details', 'group');
+      details.open = openGroups.has(name);
+      details.addEventListener('toggle', () => { if (details.open) openGroups.add(name); else openGroups.delete(name); });
+      const summary = el('summary');
+      summary.append(el('span', 'chevron', '›'));
+      const label = el('div', 'group-main');
+      label.append(el('div', 'name', name), el('div', 'current', '当前 · ' + (typeof group.now === 'string' ? group.now : '未选择')));
+      summary.append(label, el('span', 'tag', selectable ? '手动选择' : (group.type || '自动组')));
+      details.append(summary);
+      const members = el('div', 'members');
+      group.all.filter(name => typeof name === 'string').forEach(nodeName => {
+        const row = el('div', 'node' + (group.now === nodeName ? ' selected' : ''));
+        row.append(el('div', 'node-label', nodeName));
+        const latency = el('span', 'latency');
+        const cached = delays.get(nodeName);
+        const node = record(proxies[nodeName]);
+        const history = Array.isArray(node.history) ? node.history : [];
+        const delay = cached === undefined ? Number(record(history[history.length - 1]).delay) : cached;
+        if (testing.has(nodeName)) latency.textContent = '测试中…';
+        else if (delay === -1) { latency.textContent = '失败'; latency.classList.add('bad'); }
+        else if (Number.isFinite(delay) && delay > 0) { latency.textContent = delay + ' ms'; latency.classList.add('good'); }
+        else latency.textContent = '—';
+        row.append(latency);
+        const test = el('button', 'test', '测速');
+        test.type = 'button';
+        test.dataset.node = nodeName;
+        test.setAttribute('aria-label', '测试 ' + nodeName + ' 的延迟');
+        test.addEventListener('click', () => testDelay(nodeName));
+        row.append(test);
+        if (selectable) {
+          const pick = el('button', 'pick', group.now === nodeName ? '已选' : '选择');
+          pick.type = 'button';
+          pick.setAttribute('aria-pressed', String(group.now === nodeName));
+          pick.setAttribute('aria-label', '在 ' + name + ' 中选择 ' + nodeName);
+          pick.addEventListener('click', () => change('select', JSON.stringify({group:name,name:nodeName})));
+          row.append(pick);
+        }
+        members.append(row);
+      });
+      if (!members.childNodes.length) members.append(el('div', 'empty', '此组暂无成员'));
+      details.append(members);
+      fragment.append(details);
+    });
+    $('groups').replaceChildren(fragment);
+    if (!groups.length) empty('groups', '未发现代理组');
+  }
+  function renderConnections(raw) {
+    const data = record(raw);
+    const list = Array.isArray(data.connections) ? data.connections : [];
+    $('connectionCount').textContent = String(list.length);
+    $('upload').textContent = bytes(data.uploadTotal);
+    $('download').textContent = bytes(data.downloadTotal);
+    $('connectionSummary').textContent = list.length > 100 ? '展示 100 / ' + list.length + ' 项' : list.length + ' 项连接';
+    const fragment = document.createDocumentFragment();
+    list.slice(0, 100).forEach(rawConnection => {
+      const connection = record(rawConnection);
+      const meta = record(connection.metadata);
+      const destination = meta.host || meta.destinationIP || '未知目标';
+      const port = meta.destinationPort ? ':' + String(meta.destinationPort) : '';
+      const row = el('div', 'connection');
+      row.append(el('div', 'connection-title', String(destination) + port));
+      const origin = [meta.network, meta.sourceIP, meta.process || meta.processPath].filter(value => typeof value === 'string' && value).join(' · ');
+      const chains = Array.isArray(connection.chains) ? connection.chains.filter(value => typeof value === 'string').join(' → ') : '';
+      row.append(el('div', 'connection-meta', origin || '来源信息不可用'));
+      if (chains || connection.rule) row.append(el('div', 'connection-meta', [connection.rule, chains].filter(value => typeof value === 'string' && value).join(' · ')));
+      const traffic = el('div', 'connection-traffic');
+      traffic.append(el('span', '', '↑ ' + bytes(connection.upload)), el('span', '', '↓ ' + bytes(connection.download)));
+      row.append(traffic);
+      fragment.append(row);
+    });
+    $('connections').replaceChildren(fragment);
+    if (!list.length) empty('connections', '暂无活跃连接');
+  }
+  function render(data) {
+    const version = record(data.version);
+    $('version').textContent = typeof version.version === 'string' ? version.version : '未知版本';
+    const mode = String(record(data.config).mode || '').toLowerCase();
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    $('modeHint').textContent = modeText[mode] || '当前模式未知，可重新选择';
+    renderGroups(data.proxies);
+    renderConnections(data.connections);
+    $('lastUpdated').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }
+  async function refresh(force) {
+    if (state !== 'connected' || document.hidden) return;
+    if (snapshotBusy || (changing && !force)) { if (force) refreshQueued = true; return; }
+    const generation = epoch;
+    snapshotBusy = true;
+    controls();
+    try {
+      const data = await request('snapshot');
+      if (generation !== epoch || state !== 'connected') return;
+      if (!data || typeof data !== 'object' || !data.proxies || !data.connections || !data.config || !data.version) throw new Error('运行快照不完整，请刷新重试');
+      lastData = data;
+      loaded = true;
+      render(data);
+      notice('');
+    } catch (error) {
+      if (generation === epoch && state === 'connected') {
+        notice('刷新失败：' + errorText(error), true);
+        $('lastUpdated').textContent = loaded ? '数据可能已过期' : '载入失败';
+      }
+    } finally {
+      snapshotBusy = false;
+      controls();
+      if ((refreshQueued || generation !== epoch) && state === 'connected' && !document.hidden) {
+        refreshQueued = false;
+        refresh();
+      }
+    }
+  }
+  async function change(action, arg) {
+    if (changing || state !== 'connected' || !loaded) return;
+    changing = true;
+    const generation = epoch;
+    controls();
+    notice(action === 'mode' ? '正在切换模式…' : '正在切换节点…');
+    try {
+      await request(action, arg);
+      if (generation !== epoch) return;
+      notice('操作成功，正在同步状态…');
+      await refresh(true);
+    } catch (error) {
+      if (generation === epoch) notice('操作失败：' + errorText(error), true);
+    } finally { changing = false; controls(); }
+  }
+  async function testDelay(name) {
+    if (testing.has(name) || state !== 'connected' || !loaded) return;
+    const generation = epoch;
+    testing.add(name);
+    if (lastData) renderGroups(lastData.proxies);
+    controls();
+    try {
+      const result = record(await request('delay', name));
+      if (generation !== epoch) return;
+      if (typeof result.delay !== 'number' || !Number.isFinite(result.delay) || result.delay <= 0) throw new Error('节点不可达或未返回有效延迟');
+      delays.set(name, Math.round(result.delay));
+    } catch (error) {
+      if (generation === epoch) { delays.set(name, -1); notice('延迟测试失败（' + name + '）：' + errorText(error), true); }
+    } finally {
+      testing.delete(name);
+      if (generation === epoch && lastData) renderGroups(lastData.proxies);
+      controls();
+    }
+  }
+  modes.forEach(button => button.addEventListener('click', () => change('mode', button.dataset.mode)));
+  $('refresh').addEventListener('click', () => refresh());
+  $('autoRefresh').addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', () => {
+    schedule();
+    if (!document.hidden && state === 'connected') refresh();
+  });
+  controls();
+})();
+</script>
+</body>
+</html>
